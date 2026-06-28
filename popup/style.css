@@ -1,0 +1,263 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-main:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  --color-dark: #1a1a1a;
+  --color-light: #ffffff;
+  --btn-light: #28a745;
+  --btn-dark: #218838;
+  --btn-disabled: #505050;
+  color-scheme: light dark;
+}
+
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-main);
+  line-height: 1.5;
+  color: var(--color-light);
+  background-color: var(--color-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-skip-ink: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: var(--btn-light);
+  color: var(--color-light);
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--btn-dark);
+}
+
+.btn:disabled {
+  background-color: var(--btn-disabled);
+  color: #a0a0a0;
+}
+
+.close-btn {
+  line-height: 1;
+  padding: 4px 8px;
+  background-color: transparent;
+  color: red;
+  font-size: 24px;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  padding: 4px 8px;
+  background-color: red;
+  color: var(--color-light);
+}
+
+.file-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: sans-serif;
+}
+
+.hidden-input {
+  display: none;
+}
+
+.file-name {
+  color: #6c757d;
+  font-style: italic;
+  font-size: 14px;
+}
+
+#cancel-btn {
+  background-color: red;
+}
+
+#cancel-btn:hover {
+  background-color: #c70000;
+}
+
+#cancel-btn:disabled {
+  background-color: var(--btn-disabled);
+  color: #a0a0a0;
+}
+
+a#csv-download-btn {
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+}
+
+.download-disabled {
+  background-color: var(--btn-disabled);
+  color: #a0a0a0;
+  pointer-events: none;
+  cursor: default;
+}
+
+.download-disabled:hover {
+  background-color: var(--btn-disabled);
+  color: #a0a0a0;
+  pointer-events: none;
+  cursor: default;
+}
+
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  min-width: 250px;
+  background-color: #333;
+  color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(100%);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-text {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.toast.error {
+  background-color: red;
+}
+
+.toast.success {
+  background-color: var(--btn-light);
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 0 0 12px;
+  opacity: 0.7;
+}
+
+.toast-close:hover {
+  opacity: 1;
+}

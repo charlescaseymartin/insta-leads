@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script defer src="./script.js"></script>
+    <link href="./style.css" rel="stylesheet" />
+  </head>
+  <body style="padding: 20px">
+    <div id="toast-container">
+      <div class="toast">
+        <span class="toast-text"></span>
+        <button class="toast-close">&times;</button>
+      </div>
+    </div>
+
+    <div style="display: flex; margin-bottom: 30px; align-items: center">
+      <h1 style="flex-grow: 1">Insta-Lead</h1>
+      <button id="close-popup" class="btn close-btn" type="button">
+        &times;
+      </button>
+    </div>
+
+    <main class="container">
+      <div class="container" style="row-gap: 10px">
+        <span>Instagram profiles csv:</span>
+        <div class="file-upload-wrapper">
+          <input type="file" id="input-file" class="hidden-input" />
+          <label for="input-file" class="btn">Choose a file</label>
+          <span id="file-name-display" class="file-name">
+            No file selected
+          </span>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn" disabled type="button">Start</button>
+      <button id="cancel-btn" class="btn" disabled type="button">Cancel</button>
+      <a
+        id="csv-download-btn"
+        class="btn download-disabled"
+        disabled
+        type="button"
+      >
+        Download
+      </a>
+    </main>
+  </body>
+</html>
